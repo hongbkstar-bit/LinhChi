@@ -1,0 +1,3568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Linh Chi - Portfolio</title>
+    <meta name="description" content="Portfolio of Nguyễn Linh Chi - Outstanding student specializing in Chemistry and Biology at Hanoi - Amsterdam High School">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+    /* Blue-Pink Gradient Color Palette */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #4facfe 100%);
+    --secondary-gradient: linear-gradient(45deg, #f0f4ff 0%, #fce4f8 50%, #e0f3ff 100%);
+    --accent-gradient: linear-gradient(45deg, #667eea 0%, #a855f7 50%, #ec4899 100%);
+    --gold-gradient: linear-gradient(45deg, #f093fb 0%, #c084fc 100%);
+    --success-gradient: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+    
+    /* Background */
+    --bg-primary: linear-gradient(135deg, #f0f4ff 0%, #fce4f8 30%, #e0f3ff 70%, #ddd6fe 100%);
+    --bg-overlay: radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+    
+    /* Cards */
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --card-border: rgba(167, 139, 250, 0.3);
+    --card-shadow: 0 4px 6px -1px rgba(102, 126, 234, 0.15), 0 2px 4px -1px rgba(236, 72, 153, 0.1);
+    --card-hover-shadow: 0 20px 25px -5px rgba(102, 126, 234, 0.2), 0 10px 10px -5px rgba(236, 72, 153, 0.15);
+    
+    /* Text */
+    --text-primary: #1e1b4b;
+    --text-secondary: #4c1d95;
+    --text-accent: #7c3aed;
+    --text-light: #ffffff;
+    --text-muted: #a78bfa;
+    
+    /* Effects */
+    --glow-primary: 0 0 20px rgba(102, 126, 234, 0.3);
+    --glow-secondary: 0 0 25px rgba(236, 72, 153, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.particle.type1 {
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.4) 0%, transparent 70%);
+}
+
+.particle.type2 {
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 70%);
+}
+
+.particle.type3 {
+    background: radial-gradient(circle, rgba(74, 172, 254, 0.25) 0%, transparent 70%);
+}
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            font-weight: 400;
+            scroll-behavior: smooth;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-overlay);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .particle.type1 {
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.4) 0%, transparent 70%);
+}
+
+.particle.type2 {
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, transparent 70%);
+}
+
+.particle.type3 {
+    background: radial-gradient(circle, rgba(74, 172, 254, 0.25) 0%, transparent 70%);
+}
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.15; }
+            50% { transform: translateY(-25px) rotate(180deg); opacity: 0.3; }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 192, 224, 0.3);
+            z-index: 1000;
+        }
+
+        .scroll-progress {
+            height: 100%;
+            background: var(--accent-gradient);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 70px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            z-index: 999;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .nav-menu:hover {
+            width: 220px;
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 13px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+            position: relative;
+            border-radius: 16px;
+            margin: 6px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: var(--secondary-gradient);
+            transform: translateX(4px);
+        }
+
+        .nav-item.active {
+            background: var(--accent-gradient);
+            color: var(--text-light);
+            box-shadow: var(--glow-primary);
+        }
+
+        .nav-item i {
+    font-size: 1.25rem;
+    width: 30px;
+    text-align: center;
+    flex-shrink: 0;
+    margin: 0 auto;
+}
+
+        .nav-item span {
+            margin-left: 12px;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: var(--transition);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .nav-menu:hover .nav-item i {
+    margin: 0;
+    margin-right: 12px;
+}
+
+.nav-menu:hover .nav-item span {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: transparent;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .profile-image {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    margin: 0 auto 3rem;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid transparent;
+    background: var(--accent-gradient);
+    box-shadow: var(--card-shadow);
+    animation: profileGlow 8s ease-in-out infinite alternate;
+}
+
+        .profile-image img {
+            width: calc(100% - 8px);
+            height: calc(100% - 8px);
+            object-fit: cover;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            transition: var(--transition);
+        }
+
+        .profile-image:hover img {
+            transform: scale(1.05);
+        }
+
+        @keyframes profileGlow {
+            0% { box-shadow: var(--card-shadow); }
+            100% { box-shadow: var(--glow-primary); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .hero .school {
+            font-size: 1.25rem;
+            color: var(--text-accent);
+            font-weight: 400;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes profileGlow {
+            0% { box-shadow: var(--card-shadow); }
+            100% { box-shadow: var(--glow-primary); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero .school {
+    font-size: 1.25rem;
+    color: var(--text-accent);
+    font-weight: 400;
+}
+
+.hero .school {
+    font-size: 1.25rem;
+    color: var(--text-accent);
+    font-weight: 400;
+}
+
+/* Typewriter effect for subtitle - FASTER */
+.typewriter-subtitle {
+    overflow: hidden;
+    border-right: 3px solid var(--text-secondary);
+    white-space: nowrap;
+    margin: 0 auto;
+    animation: typing 2.5s steps(55, end) 0.5s both, blink-caret 0.75s step-end infinite;
+    display: inline-block;
+}
+
+@keyframes typing {
+    from { 
+        width: 0;
+        opacity: 1;
+    }
+    to { 
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--text-secondary); }
+}
+
+/* Fade in slide effect for school name - STARTS AT SAME TIME */
+.fade-slide-school {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeSlideUp 1.5s ease-out 0.5s forwards;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+        .molecule {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            animation: rotate 40s linear infinite;
+            opacity: 0.2;
+        }
+
+        .molecule.top-left { top: 15%; left: 15%; }
+        .molecule.bottom-right { bottom: 15%; right: 15%; }
+
+        .atom {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            box-shadow: var(--glow-primary);
+        }
+
+        .bond {
+            position: absolute;
+            width: 1px;
+            height: 35px;
+            background: linear-gradient(to bottom, var(--text-accent), transparent);
+            transform-origin: bottom;
+            opacity: 0.5;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: rgba(255, 240, 246, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: -2.5rem;
+    margin-bottom: 3rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.section-subtitle strong {
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlight-score {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: var(--text-light);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 0 4px;
+            animation: scoreGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes scoreGlow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
+        }
+
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .award-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .award-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .award-medal {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: medalSpin 6s ease-in-out infinite;
+        }
+
+        @keyframes medalSpin {
+            0%, 100% { transform: rotateY(0deg); }
+            50% { transform: rotateY(180deg); }
+        }
+
+        .award-year {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .award-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+        .award-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .award-project {
+            color: var(--text-accent);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .award-images {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .award-card.expanded .award-images,
+        .award-card.show-image .award-images {
+            opacity: 1;
+            max-height: 400px;
+        }
+
+        .award-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--card-border);
+            margin-top: 1rem;
+        }
+
+        .award-image:hover {
+            transform: scale(1.02);
+            box-shadow: var(--glow-primary);
+        }
+
+        .image-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-btn {
+            background: var(--accent-gradient);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: var(--text-light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .image-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--glow-primary);
+        }
+
+        .leadership-intro {
+    text-align: center;
+    margin-bottom: 3rem;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+}
+
+/* Filter Tabs - Divider Style */
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    border: none;
+    border-right: 2px solid rgba(167, 139, 250, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: var(--text-secondary);
+    position: relative;
+}
+
+.filter-tab:last-child {
+    border-right: none;
+}
+
+.filter-tab:hover {
+    color: var(--text-accent);
+    background: rgba(102, 126, 234, 0.05);
+}
+
+.filter-tab.active {
+    background: var(--accent-gradient);
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    border-radius: 12px;
+    border-right: none;
+}
+
+.filter-tab.active + .filter-tab {
+    border-left: none;
+}
+
+/* Counter badge */
+.filter-tab::after {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.2rem 0.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.filter-tab.active::after {
+    background: rgba(255, 255, 255, 0.3);
+}
+@media (max-width: 768px) {
+    .filter-tabs {
+        flex-wrap: wrap;
+        gap: 0.5rem 0;
+    }
+    
+    .filter-tab {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+        border-right: 1px solid rgba(167, 139, 250, 0.3);
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-tab {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+/* Leadership Grid */
+.leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.leadership-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.leadership-card.hidden {
+    display: none;
+}
+
+.leadership-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card-images {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+
+.card-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.5s ease;
+}
+
+.card-image.image-1 {
+    opacity: 1;
+}
+
+.card-image.image-2 {
+    opacity: 0;
+}
+
+.leadership-card:hover .card-image.image-1 {
+    opacity: 0;
+}
+
+.leadership-card:hover .card-image.image-2 {
+    opacity: 1;
+}
+
+.card-category-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-gradient);
+    color: var(--text-light);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.card-organization {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.card-time {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-time i {
+    font-size: 0.85rem;
+}
+/* Research & Projects Section */
+.research-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 2rem;
+}
+
+.research-card {
+    background: var(--card-bg);
+    border-radius: 25px;
+    padding: 3rem 4rem;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+.research-card-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.research-card-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.research-badge {
+    align-self: flex-start;
+}
+
+.research-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--accent-gradient);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.research-card:hover::before {
+    transform: scaleX(1);
+}
+
+.research-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.research-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--accent-gradient);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.research-icon.passion {
+    background: var(--gold-gradient);
+}
+
+.research-icon i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+.research-badge {
+    display: inline-block;
+    background: var(--accent-gradient);
+    color: white;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.research-badge.passion {
+    background: var(--gold-gradient);
+}
+
+.research-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.research-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.research-description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+}
+
+.research-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--secondary-gradient);
+    border-radius: 15px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.detail-item i {
+    color: var(--text-accent);
+    font-size: 1.2rem;
+    width: 25px;
+}
+
+.research-highlights {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+    border-left: 4px solid;
+    border-image: var(--accent-gradient) 1;
+    padding: 1.5rem;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 2rem;
+}
+
+.research-highlights h4 {
+    color: var(--text-accent);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.research-highlights ul {
+    list-style: none;
+    padding: 0;
+}
+
+.research-highlights li {
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.research-highlights li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--text-accent);
+    font-weight: bold;
+}
+
+.research-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    background: var(--accent-gradient);
+    color: white;
+    text-decoration: none;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.research-link.passion {
+    background: var(--gold-gradient);
+}
+
+.research-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.research-link i {
+    transition: transform 0.3s ease;
+}
+
+.research-link:hover i {
+    transform: translateX(5px);
+}
+
+@media (max-width: 1400px) {
+    .research-grid {
+        max-width: 1200px;
+    }
+}
+
+@media (max-width: 968px) {
+    .research-card {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2.5rem;
+    }
+    
+    .research-grid {
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .research-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+    
+    .research-card {
+        padding: 2rem;
+        grid-template-columns: 1fr;
+    }
+    
+    .research-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Leadership Modal - Redesigned */
+.leadership-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    animation: fadeIn 0.3s ease;
+    overflow-y: auto;
+    padding: 2rem 0;
+}
+
+.modal-content {
+    position: relative;
+    background: linear-gradient(135deg, #ffffff 0%, #faf9ff 100%);
+    margin: 0 auto;
+    padding: 0;
+    width: 95%;
+    max-width: 1000px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(102, 126, 234, 0.3);
+    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to { 
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    font-size: 28px;
+    color: var(--text-primary);
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.modal-close:hover {
+    background: var(--accent-gradient);
+    color: white;
+    transform: rotate(90deg) scale(1.1);
+}
+
+.modal-images {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: var(--secondary-gradient);
+}
+
+.modal-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.image-nav:hover {
+    background: var(--accent-gradient);
+    color: white;
+    transform: translateY(-50%) scale(1.15);
+}
+
+.image-nav.prev { left: 1rem; }
+.image-nav.next { right: 1rem; }
+
+.image-indicators {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.indicator.active {
+    background: white;
+    transform: scale(1.3);
+}
+
+.modal-body {
+    padding: 3rem;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid rgba(167, 139, 250, 0.15);
+    margin-bottom: 2rem;
+}
+
+.modal-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.modal-title-content {
+    flex: 1;
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: rgba(167, 139, 250, 0.1);
+    border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: var(--accent-gradient);
+    border-radius: 10px;
+}
+
+.modal-category {
+    display: inline-block;
+    background: var(--accent-gradient);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.modal-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.modal-organization {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.modal-time {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--card-border);
+}
+
+.modal-description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.modal-description {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+.modal-description strong {
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+.modal-description p {
+    margin-bottom: 1.2rem;
+}
+
+.modal-highlights {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+    border-left: 4px solid;
+    border-image: var(--accent-gradient) 1;
+    padding: 1.5rem;
+    border-radius: 0 12px 12px 0;
+    margin: 1.5rem 0;
+}
+
+.modal-highlights h4 {
+    color: var(--text-accent);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.modal-highlights ul {
+    list-style: none;
+    padding: 0;
+}
+
+.modal-highlights li {
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.modal-highlights li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--text-accent);
+    font-weight: bold;
+}
+
+        .achievements-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+}
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    background: var(--primary-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+}
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        /* Talent Grid - Uniform 16:9 Layout */
+.talent-grid-uniform {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.video-card-uniform {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.video-card-uniform.hidden {
+    display: none;
+}
+
+.video-card-uniform:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.video-header-uniform {
+    padding: 1.5rem;
+    background: var(--secondary-gradient);
+    flex-shrink: 0;
+}
+
+.video-header-uniform .video-category {
+    display: inline-block;
+    background: var(--accent-gradient);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.video-title-uniform {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.video-container-uniform {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-container-uniform iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: contain;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .talent-grid-uniform {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .talent-grid-uniform {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+    
+    .video-header-uniform {
+        padding: 1.2rem;
+    }
+    
+    .video-title-uniform {
+        font-size: 1.1rem;
+    }
+}
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-hover-shadow);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .skill-level {
+            font-weight: 600;
+            color: var(--text-accent);
+        }
+
+        .footer {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 4rem 0 2rem;
+            text-align: center;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 2.5rem;
+            background: var(--card-bg);
+            border-radius: 50px;
+            transition: var(--transition);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .contact-item:hover {
+            background: var(--accent-gradient);
+            transform: translateY(-3px);
+            box-shadow: var(--card-hover-shadow);
+            color: var(--text-light);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .contact-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 2px;
+        }
+
+        .contact-value {
+            font-weight: 600;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-content {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1400px;
+            height: 85vh;
+            max-height: 900px;
+        }
+
+        .lightbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            height: 100%;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .lightbox-left {
+            padding: 3rem;
+            background: linear-gradient(135deg, #f0f4ff 0%, #fce4f8 50%, #e0f3ff 100%);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar đẹp cho phần nội dung */
+        .lightbox-left::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .lightbox-left::-webkit-scrollbar-track {
+            background: rgba(167, 139, 250, 0.1);
+            border-radius: 10px;
+        }
+
+        .lightbox-left::-webkit-scrollbar-thumb {
+            background: var(--accent-gradient);
+            border-radius: 10px;
+        }
+
+        .lightbox-left::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #667eea 0%, #ec4899 100%);
+        }
+
+        .lightbox-right {
+            padding: 3rem;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            object-fit: contain;
+        }
+
+        .lightbox-details {
+            text-align: left;
+        }
+
+        .lightbox-details h3 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .lightbox-details p {
+            color: var(--text-secondary);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .lightbox-details strong {
+            color: var(--text-accent);
+            font-weight: 600;
+        }
+
+        .lightbox-details ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 2rem 0;
+        }
+
+        .lightbox-details ul li {
+            color: var(--text-secondary);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border-left: 4px solid;
+            border-image: var(--accent-gradient) 1;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            line-height: 1.6;
+            padding-left: 3rem;
+        }
+
+        .lightbox-details ul li:hover {
+            transform: translateX(8px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .lightbox-details ul li:before {
+            content: "";
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-details ul li i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+            color: white;
+            z-index: 1;
+        }
+.project-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .project-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            font-size: 1.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            border: 1px solid rgba(167, 139, 250, 0.2);
+        }
+
+        .meta-item i {
+            color: var(--text-accent);
+        }
+
+        .external-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-accent);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                              var(--accent-gradient);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            margin-top: 1rem;
+        }
+
+        .external-link:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .external-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .external-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        .award-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--gold-gradient);
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: calc(50% - 45vh);
+            right: calc(50% - 45vw);
+            color: white;
+            font-size: 45px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10001;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent-gradient);
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent-gradient);
+            border: none;
+            color: var(--text-light);
+            font-size: 30px;
+            padding: 20px 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            z-index: 10001;
+        }
+
+        .lightbox-nav:hover {
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .lightbox-prev { left: 2%; }
+        .lightbox-next { right: 2%; }
+
+        /* Responsive cho tablet */
+        @media (max-width: 1200px) {
+            .lightbox-content {
+                width: 95%;
+                height: 90vh;
+            }
+            
+            .lightbox-close {
+                top: calc(50% - 45vh + 10px);
+                right: calc(50% - 47.5vw + 10px);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .lightbox-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: 45% 55%;
+            }
+            
+            .lightbox-left {
+                order: 2;
+                padding: 2rem;
+            }
+            
+            .lightbox-right {
+                order: 1;
+                padding: 2rem;
+            }
+            
+            .lightbox-image {
+                max-height: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .lightbox-content {
+                width: 100%;
+                height: 100vh;
+                max-height: 100vh;
+            }
+            
+            .lightbox-grid {
+                border-radius: 0;
+                grid-template-rows: 40% 60%;
+            }
+            
+            .lightbox-left,
+            .lightbox-right {
+                padding: 1.5rem;
+            }
+            
+            .lightbox-details h3 {
+                font-size: 1.4rem;
+            }
+            
+            .lightbox-details p {
+                font-size: 0.95rem;
+            }
+            
+            .lightbox-details ul li {
+                font-size: 0.9rem;
+                padding: 0.7rem 1rem 0.7rem 2rem;
+            }
+            
+            .lightbox-close {
+                top: 15px;
+                right: 15px;
+                font-size: 35px;
+                width: 40px;
+                height: 40px;
+            }
+            
+            .lightbox-nav {
+                font-size: 24px;
+                padding: 12px 16px;
+                top: 20%;
+            }
+            
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .lightbox-left {
+                padding: 1rem;
+            }
+            
+            .lightbox-details h3 {
+                font-size: 1.2rem;
+            }
+            
+            .lightbox-details ul li {
+                font-size: 0.85rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .profile-image { width: 260px; height: 260px; }
+
+            .typewriter-subtitle {
+        font-size: 1rem;
+        white-space: normal;
+        border-right: none;
+        animation: fadeInUp 1.5s ease-out 0.5s both;
+    }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .section { padding: 4rem 0; }
+            .section h2 { font-size: 2rem; }
+            
+            .nav-menu {
+                width: 60px;
+                left: 10px;
+                top: 10px;
+            }
+            
+            .nav-menu:hover {
+                width: 200px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            .section { padding: 3rem 0; }
+            .hero h1 { font-size: 2rem; }
+        }
+        /* Smooth transitions for cards */
+.leadership-card {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-content {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Mobile responsiveness for filters */
+@media (max-width: 768px) {
+    .filter-tabs {
+        padding: 0.4rem;
+        gap: 0.3rem;
+    }
+    
+    .filter-tab {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .filter-tab::after {
+        font-size: 0.7rem;
+        padding: 0.15rem 0.4rem;
+    }
+}
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-item active" data-section="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#about" class="nav-item" data-section="about">
+            <i class="fas fa-user"></i>
+            <span>About</span>
+        </a>
+        <a href="#achievements" class="nav-item" data-section="achievements">
+            <i class="fas fa-trophy"></i>
+            <span>Awards</span>
+        </a>
+        <a href="#research" class="nav-item" data-section="research">
+    <i class="fas fa-microscope"></i>
+    <span>Research</span>
+</a>
+        <a href="#leadership" class="nav-item" data-section="leadership">
+            <i class="fas fa-users"></i>
+            <span>Leadership</span>
+        </a>
+        <a href="#skills" class="nav-item" data-section="skills">
+            <i class="fas fa-brain"></i>
+            <span>Skills</span>
+        </a>
+        <a href="#talents" class="nav-item" data-section="talents">
+            <i class="fas fa-music"></i>
+            <span>Talents</span>
+        </a>
+        <a href="#contact" class="nav-item" data-section="contact">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="molecule top-left">
+            <div class="atom" style="top: 0; left: 40px;"></div>
+            <div class="atom" style="top: 40px; left: 0;"></div>
+            <div class="atom" style="top: 40px; left: 80px;"></div>
+            <div class="atom" style="top: 80px; left: 40px;"></div>
+            <div class="bond" style="top: 15px; left: 55px; transform: rotate(45deg);"></div>
+            <div class="bond" style="top: 15px; left: 25px; transform: rotate(-45deg);"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="profile-image">
+                <img src="profile.jpg" alt="Nguyễn Linh Chi">
+            </div>
+            <h1>NGUYỄN LINH CHI</h1>
+<p class="subtitle"><span class="typewriter-subtitle">I'm Linh Chi - Passionate about Biology and Chemistry</span></p>
+<p class="school fade-slide-school">Hanoi - Amsterdam High School for the Gifted</p>
+        </div>
+
+        <div class="molecule bottom-right">
+            <div class="atom" style="top: 0; left: 40px;"></div>
+            <div class="atom" style="top: 40px; left: 0;"></div>
+            <div class="atom" style="top: 40px; left: 80px;"></div>
+            <div class="atom" style="top: 80px; left: 40px;"></div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="fade-in">About Me</h2>
+            <div class="about-content fade-in">
+                <div class="about-image">
+                    <img src="profile.jpg" alt="Nguyễn Linh Chi">
+                </div>
+                <div class="about-text" style="text-align: justify;">
+                    <p>I am Nguyễn Linh Chi, a Grade 12 student in the specialized English program at Hanoi-Amsterdam High School for Gifted Students, with a strong passion for biochemistry. I consistently maintain a 9.6 GPA through Grade 10 and Grade 11, and have achieved a SAT score of 1570, an IELTS score of 8.0, and have earned AP scores of 5 in both Biology and Chemistry.</p>
+                    <br>
+                    <p>I plan to study Biochemistry. My vision is to leverage biochemistry's interdisciplinary nature-combining STEM and critical thinking-to contribute meaningfully to scientific innovation and public health.</p>
+                    <br>
+                    <p>Music plays a key role in shaping my discipline and creativity-having mastered piano performance helps me focus, practice consistently, and express nuance, qualities I bring into my scientific pursuits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements" class="section">
+        <div class="container">
+            <h2 class="fade-in">Achievements</h2>
+            <div class="achievements-stats fade-in">
+                <div class="stat-card">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">International Awards</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1570</div>
+                    <div class="stat-label">SAT Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8.0</div>
+                    <div class="stat-label">IELTS Band</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">9.6</div>
+                    <div class="stat-label">GPA Average</div>
+                </div>
+            </div>
+            
+            <div class="awards-grid fade-in">
+                <div class="award-card" data-award="thailand" 
+                     data-description="<h3>IPITEx Thailand 2025 - Gold Medal</h3><p><strong>Project:</strong> Activated Carbon Regeneration After Adsorption Applied In Environmental Pollution Treatment</p><p>Collaborated with a team of five to optimize the PAA-based regeneration process of activated carbon after methylene blue adsorption.</p><ul><li>Validated Langmuir and Freundlich adsorption models using UV-Vis spectrophotometry</li><li>Achieved 98% regeneration efficiency by optimizing the PAA/Co²⁺ regeneration system</li><li>Identified Co²⁺ ions as the most effective regeneration catalyst through HPLC analysis</li><li>Demonstrated that PAA treatment preserves carbon's structural integrity</li></ul><p><strong>Special Recognition:</strong> Haller Pro Inventio Special Award by Eurobusiness-Haller (Poland)</p>">
+                    <div class="award-year">2025</div>
+                    <div class="award-title">IPITEx Thailand</div>
+                    <div class="award-description"><strong>Gold Medal</strong></div>
+                    <div class="award-project">Project: Water pollution treatment using activated carbon filters</div>
+                    <div class="award-images">
+    <img src="20240206_105056_resized.jpg" alt="Thailand Award" class="award-image" data-lightbox="thailand">
+    <div class="image-controls">
+        <button class="image-btn prev-btn" onclick="previousImage('thailand')">← Previous</button>
+        <button class="image-btn next-btn" onclick="nextImage('thailand')">Next →</button>
+    </div>
+</div>
+                </div>
+
+                <div class="award-card" data-award="wico"
+                     data-description="<h3>WICO 2025 - Gold Medal</h3><p><strong>Project:</strong> Optimization of Antibacterial Compounds in Herbal Mouthwash from Vietnamese Medicinal Plants</p><p>As leader of a team of three, oversaw the entire process of developing a safe and eco-friendly mouthwash from Vietnamese medicinal plants.</p><ul><li>Led and coordinated research team from ideation to completion</li><li>Extracted essential oils from four medicinal herbs through steam distillation</li><li>Confirmed antibacterial efficacy through comprehensive lab testing</li><li>Formulated sterile, safe, and effective mouthwash prototype meeting safety standards</li><li>Presented project at World Invention Creativity Olympic (WICO) 2025</li></ul>">
+                    <div class="award-year">2025</div>
+                    <div class="award-title">WICO 2025</div>
+                    <div class="award-description"><strong>Gold Medal</strong></div>
+                    <div class="award-project">Project: Making mouthwash from natural ingredients</div>
+                    <div class="award-images">
+                        <img src="Screenshot 2025-09-20 205407.png" alt="WICO Award" class="award-image" data-lightbox="wico">
+                        <div class="image-controls">
+                            <button class="image-btn prev-btn" onclick="previousImage('wico')">← Previous</button>
+                            <button class="image-btn next-btn" onclick="nextImage('wico')">Next →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="award-card" data-award="innova"
+                     data-description="<h3>INNOVA 2025 - Gold Medal</h3><p><strong>Project:</strong> Innovation in Scientific Research</p><p>Presented innovative research methodology and findings at the INNOVA 2025 international competition, demonstrating excellence in scientific innovation and research design.</p><ul><li>Developed novel approach to scientific problem-solving</li><li>Demonstrated strong analytical and experimental skills</li><li>Received recognition for innovative methodology</li></ul>">
+                    <div class="award-year">2025</div>
+                    <div class="award-title">INNOVA 2025</div>
+                    <div class="award-description"><strong>Gold Medal</strong></div>
+                    <div class="award-project">Project: Innovation in Scientific Research</div>
+                    <div class="award-images">
+                        <img src="ipitex_2.jpg" alt="INNOVA Award" class="award-image" data-lightbox="innova">
+                    </div>
+                </div>
+
+                <div class="award-card" data-award="stemco"
+                     data-description="<h3>StemCo International Competitions 2025</h3><p><strong>Division:</strong> Biology & Chemistry (Grade 11-12)</p><p><strong>Award:</strong> Gold Award</p><p>Competed in the Summer 2025 StemCo International Competitions, demonstrating exceptional proficiency in both Biology and Chemistry at the senior division level.</p><ul><li>Showcased advanced understanding of biological and chemical concepts</li><li>Applied theoretical knowledge to practical problem-solving scenarios</li><li>Competed against international peers in rigorous scientific assessment</li></ul><a href='https://stemco.org/' target='_blank' class='external-link'><i class='fas fa-external-link-alt'></i> Visit StemCo Website</a>">
+                    <div class="award-year">2025</div>
+                    <div class="award-title">StemCo International</div>
+                    <div class="award-description"><strong>Gold Award</strong></div>
+                    <div class="award-project">Division: Biology & Chemistry (Grade 11-12)</div>
+                    <div class="award-images">
+                        <img src="stemco.jpg" alt="StemCo Award" class="award-image" data-lightbox="stemco">
+                    </div>
+                </div>
+
+                <div class="award-card" data-award="fermat"
+                     data-description="<h3>Fermat Mathematical Olympiad - National Round</h3><p><strong>Award:</strong> Gold Award - Senior Division</p><p>Achieved Gold Award at the National Round of the prestigious Fermat Mathematical Olympiad, competing in the Senior Division (Grade 11).</p><ul><li>Demonstrated exceptional mathematical reasoning and problem-solving abilities</li><li>Competed at national level among Vietnam's top mathematics students</li><li>Applied advanced mathematical concepts to complex problems</li><li>Showcased analytical thinking and logical reasoning skills</li></ul><a href='https://fmo.kythiquocte.com/' target='_blank' class='external-link'><i class='fas fa-external-link-alt'></i> Visit FMO Website</a>">
+                    <div class="award-year">2025</div>
+                    <div class="award-title">Fermat Mathematical Olympiad</div>
+                    <div class="award-description"><strong>Gold Award - National Round</strong></div>
+                    <div class="award-project">Senior Division (Grade 11)</div>
+                    <div class="award-images">
+                        <img src="fermat.jpg" alt="Fermat Award" class="award-image" data-lightbox="fermat">
+                    </div>
+                </div>
+
+                <div class="award-card" data-award="cat"
+                     data-description="<h3>CAT 2025 - Computational and Algorithmic Thinking</h3><p><strong>Organization:</strong> Australian Maths Trust (AMT)</p><p><strong>Division:</strong> Senior Division (Year 11)</p><p>Participated in the Computational and Algorithmic Thinking (CAT) competition 2025, organized by the Australian Maths Trust.</p><ul><li>Engaged with computational thinking and algorithmic problem-solving</li><li>Developed skills in logical reasoning and systematic thinking</li><li>Applied computational concepts to solve complex challenges</li><li>Gained international competition experience in computer science fundamentals</li></ul><a href='http://catvietnam.edufly.vn/' target='_blank' class='external-link'><i class='fas fa-external-link-alt'></i> Visit CAT Vietnam Website</a>">
+                    <div class="award-year">2025</div>
+                    <div class="award-title">CAT 2025</div>
+                    <div class="award-description"><strong>Participation Award</strong></div>
+                    <div class="award-project">Computational and Algorithmic Thinking - Australian Maths Trust</div>
+                    <div class="award-images">
+                        <img src="cat.jpg" alt="CAT Award" class="award-image" data-lightbox="cat">
+                    </div>
+                </div>
+
+                <div class="award-card" data-award="vinuni"
+                     data-description="<h3>VinUniversity National High School Entrepreneurship Competition 2024</h3><p><strong>Team:</strong> TwineLAB</p><p><strong>Team Members:</strong> Nguyễn Linh Châu & Nguyễn Linh Chi</p><p><strong>Project:</strong> TWINIE - STEM Laboratory Service</p><p>Participated with a comprehensive business plan for establishing a STEM laboratory offering interactive learning experiences for Vietnamese students.</p><ul><li>Developed complete entrepreneurial business model</li><li>Designed hands-on STEM education curriculum and services</li><li>Created weekend family learning session programs</li><li>Presented business plan to panel of entrepreneurship experts</li><li>Demonstrated innovation in education technology sector</li></ul><a href='https://drive.google.com/file/d/1Q-ZUMxj1FYBEzrtYFN1X6ouImTiB7IEI/view?usp=drive_link' target='_blank' class='external-link'><i class='fas fa-external-link-alt'></i> View Project Details</a>">
+                    <div class="award-year">2024</div>
+                    <div class="award-title">VinUniversity Entrepreneurship</div>
+                    <div class="award-description"><strong>Participant</strong></div>
+                    <div class="award-project">Team TwineLAB - TWINIE STEM Laboratory Service</div>
+                    <div class="award-images">
+                        <img src="vni.png" alt="VinUni Competition" class="award-image" data-lightbox="vinuni">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="section">
+    <div class="container">
+        <h2 class="fade-in">Research & Personal Projects</h2>
+        <p class="section-subtitle fade-in">Exploring scientific innovation through hands-on research and creative problem-solving</p>
+        
+        <div class="research-grid fade-in">
+            <!-- Research Card -->
+<div class="research-card">
+    <div class="research-card-left">
+        <div class="research-badge">Research</div>
+        <h3 class="research-title">Quorum Sensing Inhibitors</h3>
+        <p class="research-subtitle">Molecular Docking Study</p>
+        <p class="research-description">
+            Evaluation of 2-Arylimino-3-Aryl-Thiazolidi-4-ones as Potential Quorum Sensing Inhibitors via Molecular Docking
+        </p>
+        <div class="research-highlights">
+            <h4><i class="fas fa-star"></i> Key Objectives</h4>
+            <ul>
+                <li>Evaluate binding affinity of synthesized compounds</li>
+                <li>Analyze molecular interactions with target proteins</li>
+                <li>Predict potential antibacterial activity</li>
+                <li>Optimize compound structure for enhanced efficacy</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="research-card-right">
+        <div class="research-details">
+            <div class="detail-item">
+                <i class="fas fa-microscope"></i>
+                <span>Computational Chemistry</span>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-dna"></i>
+                <span>Drug Discovery</span>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Molecular Modeling</span>
+            </div>
+        </div>
+        <a href="YOUR_LINK_HERE" target="_blank" class="research-link">
+            <span>View Full Research</span>
+            <i class="fas fa-external-link-alt"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Passion Project Card -->
+<div class="research-card">
+    <div class="research-card-left">
+        <div class="research-badge passion">Passion Project</div>
+        <h3 class="research-title">Coming Soon</h3>
+        <p class="research-subtitle">Innovation in Progress</p>
+        <p class="research-description">
+            Currently developing an innovative project that combines scientific research with practical applications to address real-world challenges.
+        </p>
+        <div class="research-highlights">
+            <h4><i class="fas fa-lightbulb"></i> Project Focus</h4>
+            <ul>
+                <li>Integrating STEM knowledge with practical solutions</li>
+                <li>Addressing community and environmental needs</li>
+                <li>Developing scalable and sustainable approaches</li>
+                <li>More details to be announced soon</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="research-card-right">
+        <div class="research-details">
+            <div class="detail-item">
+                <i class="fas fa-rocket"></i>
+                <span>In Development</span>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-brain"></i>
+                <span>Creative Innovation</span>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-code"></i>
+                <span>Interdisciplinary Approach</span>
+            </div>
+        </div>
+        <a href="YOUR_LINK_HERE" target="_blank" class="research-link passion">
+            <span>Learn More</span>
+            <i class="fas fa-external-link-alt"></i>
+        </a>
+    </div>
+</div>
+    </div>
+</section>
+
+    <section id="leadership" class="section">
+    <div class="container">
+        <h2 class="fade-in">Leadership & Social Work</h2>
+<p class="section-subtitle fade-in">With over <strong>20 leadership positions</strong> across charitable organizations, academic clubs, and community projects.</p>
+
+        <div class="filter-tabs fade-in">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="executive">Executive Roles</button>
+            <button class="filter-tab" data-filter="charity">Charity & Social</button>
+            <button class="filter-tab" data-filter="academic">Academic Clubs</button>
+            <button class="filter-tab" data-filter="environmental">Environmental</button>
+            <button class="filter-tab" data-filter="cultural">Cultural</button>
+            <button class="filter-tab" data-filter="community">Community</button>
+        </div>
+
+        <div class="leadership-grid fade-in" id="leadershipGrid">
+            <!-- Executive Roles -->
+            <div class="leadership-card" data-category="executive" 
+                 data-images='["asset/sterling.jpg", "asset/sterling.jpg"]'
+                 data-title="Head of Communications"
+                 data-organization="The Sterling Project (Charity)"
+                 data-time="June 2024 - June 2025"
+                 data-description="Led communication strategies for a charity organization focused on community development and social impact initiatives.">
+                <div class="card-images">
+                    <img src="asset/sterling.jpg" alt="Sterling Project" class="card-image image-1">
+                    <img src="asset/sterling.jpg" alt="Sterling Project" class="card-image image-2">
+                    <span class="card-category-badge">Executive</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Head of Communications</h3>
+                    <p class="card-organization">The Sterling Project</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> June 2024 - June 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="executive" 
+                 data-images='["asset/culinary_camp.jpg", "asset/CULINARYCAMP2024.JPG"]'
+                 data-title="Vice President"
+                 data-organization="AMS Baking Club"
+                 data-time="September 2024 - July 2025"
+                 data-description="Coordinated club activities, managed team operations, and organized culinary events for school community engagement.">
+                <div class="card-images">
+                    <img src="asset/culinary_camp.jpg" alt="Baking Club" class="card-image image-1">
+                    <img src="asset/CULINARYCAMP2024.JPG" alt="Baking Club" class="card-image image-2">
+                    <img src="asset/Leadership/IMG_8403.JPG" alt="Baking Club" class="card-image image-3">
+                    <span class="card-category-badge">Executive</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Vice President</h3>
+                    <p class="card-organization">AMS Baking Club</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> Sep 2024 - Jul 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="executive" 
+                 data-images='["asset/speaker.jpg", "asset/Leadership/speaker1.jpg"]'
+                 data-title="Guest Speaker"
+                 data-organization="Unboxing Day - High School Help Kit"
+                 data-time="2023 - 2025"
+                 data-description="Shared experiences and guidance with incoming high school students, providing mentorship and academic advice.">
+                <div class="card-images">
+                    <img src="asset/speaker.jpg" alt="Guest Speaker" class="card-image image-1">
+                    <img src="asset/Leadership/speaker1.jpg" alt="Guest Speaker" class="card-image image-2">
+                    <span class="card-category-badge">Executive</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Guest Speaker</h3>
+                    <p class="card-organization">Unboxing Day</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <!-- Charity & Social -->
+            <div class="leadership-card" data-category="charity" 
+                 data-images='["asset/vong.jpg", "asset/V0NG.JPG", "asset/V0NG(1).JPG"]'
+                 data-title="Public Relations Department"
+                 data-organization="Vòng (Special Needs Support)"
+                 data-time="2023 - 2025"
+                 data-description="Managed public relations and awareness campaigns for an organization supporting individuals with special needs.">
+                <div class="card-images">
+                    <img src="asset/vong.jpg" alt="Vọng Support" class="card-image image-1">
+                    <img src="asset/V0NG.JPG" alt="Vọng Support" class="card-image image-2">
+                    <img src="asset/V0NG(1).JPG" alt="Vọng Support" class="card-image image-3">
+                    <span class="card-category-badge">Charity</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Public Relations</h3>
+                    <p class="card-organization">Vọng</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="charity" 
+                 data-images='["asset/1_fund.jpg", "asset/1_fund.jpg"]'
+                 data-title="Finance Committee Member"
+                 data-organization="The 1% Fund"
+                 data-time="2023 - 2025"
+                 data-description="Managed financial operations and budget allocation for charitable fundraising initiatives and community projects.">
+                <div class="card-images">
+                    <img src="asset/1_fund.jpg" alt="1% Fund" class="card-image image-1">
+                    <img src="asset/1_fund.jpg" alt="1% Fund" class="card-image image-2">
+                    <span class="card-category-badge">Charity</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Finance Committee</h3>
+                    <p class="card-organization">The 1% Fund</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="charity" 
+                 data-images='["asset/scribbles.jpg", "asset/SCRIBBLESCAMP.JPG"]'
+                 data-title="Finance Committee Member"
+                 data-organization="Scribbles (Children's Charity)"
+                 data-time="2023 - 2025"
+                 data-description="Oversaw financial planning for children's education and welfare programs, ensuring transparent fund management.">
+                <div class="card-images">
+                    <img src="asset/scribbles.jpg" alt="Scribbles" class="card-image image-1">
+                    <img src="asset/SCRIBBLESCAMP.JPG" alt="Scribbles" class="card-image image-2">
+                    <span class="card-category-badge">Charity</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Finance Committee</h3>
+                    <p class="card-organization">Scribbles</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <!-- Academic Clubs -->
+            <div class="leadership-card" data-category="academic" 
+                 data-images='["asset/puzzles_1.png", "asset/puzzles_2.jpg"]'
+                 data-title="Finance Committee Member"
+                 data-organization="Puzzles AMS Debate Club"
+                 data-time="2023 - 2025"
+                 data-description="Managed club finances and supported debate competitions, fostering critical thinking and public speaking skills.">
+                <div class="card-images">
+                    <img src="asset/puzzles_1.png" alt="Debate Club" class="card-image image-1">
+                    <img src="asset/puzzles_2.jpg" alt="Debate Club" class="card-image image-2">
+                    <span class="card-category-badge">Academic</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Finance Committee</h3>
+                    <p class="card-organization">Puzzles Debate Club</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="academic" 
+                 data-images='["asset/humans_1.jpg", "asset/humans_2.jpg"]'
+                 data-title="Finance Committee Member"
+                 data-organization="Humans of Hanoi - Photography Club"
+                 data-time="2023 - 2025"
+                 data-description="Supported photography club operations while documenting stories of Hanoi residents through visual narratives.">
+                <div class="card-images">
+                    <img src="asset/humans_1.jpg" alt="Photography Club" class="card-image image-1">
+                    <img src="asset/humans_2.jpg" alt="Photography Club" class="card-image image-2">
+                    <span class="card-category-badge">Academic</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Finance Committee</h3>
+                    <p class="card-organization">Humans of Hanoi</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="academic" 
+                 data-images='["asset/so_drama.jpg", "asset/so_drama.jpg"]'
+                 data-title="Backstage Committee Member"
+                 data-organization="Life's So Drama Theater Club"
+                 data-time="2023 - 2025"
+                 data-description="Coordinated backstage operations for theater productions, ensuring smooth technical execution of performances.">
+                <div class="card-images">
+                    <img src="asset/so_drama.jpg" alt="Theater Club" class="card-image image-1">
+                    <img src="asset/so_drama.jpg" alt="Theater Club" class="card-image image-2">
+                    <span class="card-category-badge">Academic</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Backstage Committee</h3>
+                    <p class="card-organization">Life's So Drama</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <!-- Environmental -->
+            <div class="leadership-card" data-category="environmental" 
+                 data-images='["asset/Leadership/DSC01608.jpeg", "asset/Leadership/DSC01608.jpeg"]'
+                 data-title="Finance Committee Member"
+                 data-organization="Cleen Project"
+                 data-time="2023 - 2025"
+                 data-description="Managed finances for environmental cleanup initiatives and sustainability awareness campaigns in local communities.">
+                <div class="card-images">
+                    <img src="asset/Leadership/DSC01608.jpeg" alt="Cleen Project" class="card-image image-1">
+                    <img src="asset/Leadership/DSC01608.jpeg" alt="Cleen Project" class="card-image image-2">
+                    <span class="card-category-badge">Environmental</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Finance Committee</h3>
+                    <p class="card-organization">Cleen Project</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="environmental" 
+                 data-images='["asset/STRIPED PROJECT.JPG", "asset/STRIPED PROJECT.jpeg"]'
+                 data-title="Communications Committee Member"
+                 data-organization="Striped Project"
+                 data-time="2023 - 2025"
+                 data-description="Led communication efforts for environmental conservation projects focused on wildlife protection and habitat preservation.">
+                <div class="card-images">
+                    <img src="asset/STRIPED PROJECT.JPG" alt="Striped Project" class="card-image image-1">
+                    <img src="asset/STRIPED PROJECT.jpeg" alt="Striped Project" class="card-image image-2">
+                    <span class="card-category-badge">Environmental</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Communications</h3>
+                    <p class="card-organization">Striped Project</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2023 - 2025</p>
+                </div>
+            </div>
+
+            <!-- Cultural -->
+            <div class="leadership-card" data-category="cultural" 
+                 data-images='["asset/code_of_culture.jpg", "asset/code_of_culture.jpg"]'
+                 data-title="Member"
+                 data-organization="Code of Culture - Green Hanoi Amsterdam"
+                 data-time="2024"
+                 data-description="Participated in cultural preservation and promotion activities, celebrating Vietnamese heritage through creative projects.">
+                <div class="card-images">
+                    <img src="asset/code_of_culture.jpg" alt="Code of Culture" class="card-image image-1">
+                    <img src="asset/code_of_culture.jpg" alt="Code of Culture" class="card-image image-2">
+                    <span class="card-category-badge">Cultural</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Member</h3>
+                    <p class="card-organization">Code of Culture</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2024</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="cultural" 
+                 data-images='["asset/English Performance 2025.jpeg", "asset/English Performance 2025.jpeg"]'
+                 data-title="Dancer"
+                 data-organization="English Performance 2024"
+                 data-time="2024"
+                 data-description="Performed in school's annual English performance, showcasing artistic talents and cultural expression through dance.">
+                <div class="card-images">
+                    <img src="asset/English Performance 2025.jpeg" alt="English Performance" class="card-image image-1">
+                    <img src="asset/English Performance 2025.jpeg" alt="English Performance" class="card-image image-2">
+                    <span class="card-category-badge">Cultural</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Dancer</h3>
+                    <p class="card-organization">English Performance</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2024</p>
+                </div>
+            </div>
+
+            <!-- Community -->
+            <div class="leadership-card" data-category="community" 
+                 data-images='["asset/Leadership/SOS.jpg", "asset/Leadership/IMG_0632.jpg"]'
+                 data-title="Leader of Project"
+                 data-organization="Little Sunshine Project"
+                 data-time="2025"
+                 data-description="Led community development project providing educational support and resources to underprivileged children.">
+                <div class="card-images">
+                    <img src="asset/Leadership/SOS.jpg" alt="Little Sunshine" class="card-image image-1">
+                    <img src="asset/Leadership/IMG_0632.jpg" alt="Little Sunshine" class="card-image image-2">
+                    <span class="card-category-badge">Community</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Project Leader</h3>
+                    <p class="card-organization">Little Sunshine</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2025</p>
+                </div>
+            </div>
+
+            <div class="leadership-card" data-category="community" 
+                 data-images='["asset/Leadership/MÙA HÈ XANH.jpg", "asset/Leadership/laocai1.jpg"]'
+                 data-title="Volunteer"
+                 data-organization="Bản Chế Tạo Project, Lào Cai"
+                 data-time="2025"
+                 data-description="Volunteered in rural development project, providing educational support and infrastructure improvements for local communities.">
+                <div class="card-images">
+                    <img src="asset/Leadership/MÙA HÈ XANH.jpg" alt="Lào Cai Project" class="card-image image-1">
+                    <img src="asset/Leadership/laocai1.jpg" alt="Lào Cai Project" class="card-image image-2">
+                    <span class="card-category-badge">Community</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Volunteer</h3>
+                    <p class="card-organization">Bản Chế Tạo, Lào Cai</p>
+                    <p class="card-time"><i class="fas fa-calendar"></i> 2025</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Leadership Modal -->
+<div id="leadershipModal" class="leadership-modal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeLeadershipModal()">&times;</button>
+        
+        <div class="modal-images">
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <button class="image-nav prev" onclick="changeModalImage(-1)">❮</button>
+            <button class="image-nav next" onclick="changeModalImage(1)">❯</button>
+            <div class="image-indicators" id="imageIndicators"></div>
+        </div>
+        
+        <div class="modal-body">
+            <span id="modalCategory" class="modal-category"></span>
+            <h3 id="modalTitle" class="modal-title"></h3>
+            <p id="modalOrganization" class="modal-organization"></p>
+            <p id="modalTime" class="modal-time"></p>
+            <p id="modalDescription" class="modal-description"></p>
+        </div>
+    </div>
+</div>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="fade-in">Skills & Competencies</h2>
+            <div class="skills-grid fade-in">
+                <div class="skill-category">
+                    <h3>Academic Excellence</h3>
+                    <div class="skill-item">
+                        <span class="skill-name">Chemistry</span>
+                        <span class="skill-level">AP 5</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Biology</span>
+                        <span class="skill-level">AP 5</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Arts & Performance</h3>
+                    <div class="skill-item">
+                        <span class="skill-name">Piano</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Dance</span>
+                        <span class="skill-level">Intermediate</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Leadership & Soft Skills</h3>
+                    <div class="skill-item">
+                        <span class="skill-name">Project Management</span>
+                        <span class="skill-level">Proficient</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Public Speaking</span>
+                        <span class="skill-level">Proficient</span>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-name">Teamwork</span>
+                        <span class="skill-level">Excellent</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="talents" class="section">
+    <div class="container">
+        <h2 class="fade-in">Performance Talents</h2>
+        
+        <!-- Filter Tabs for Talents -->
+        <div class="filter-tabs fade-in" style="margin-bottom: 3rem;">
+            <button class="filter-tab active" data-talent-filter="all">All Performances</button>
+            <button class="filter-tab" data-talent-filter="dance">Dance</button>
+            <button class="filter-tab" data-talent-filter="piano">Piano</button>
+        </div>
+        
+        <div class="talent-grid-uniform fade-in">
+            <!-- Dance Video 1 -->
+            <div class="video-card-uniform" data-talent-category="dance">
+                <div class="video-header-uniform">
+                    <span class="video-category">Dance Performance</span>
+                    <h3 class="video-title-uniform">Contemporary Dance</h3>
+                </div>
+                <div class="video-container-uniform">
+                    <iframe src="https://drive.google.com/file/d/1Cec-0mHrhhdrarGvnYfC5UT-c9P3ydGy/preview" allowfullscreen allow="autoplay"></iframe>
+                </div>
+            </div>
+
+            <!-- Dance Video 2 -->
+            <div class="video-card-uniform" data-talent-category="dance">
+                <div class="video-header-uniform">
+                    <span class="video-category">Dance Performance</span>
+                    <h3 class="video-title-uniform">Group Dance</h3>
+                </div>
+                <div class="video-container-uniform">
+                    <iframe src="https://drive.google.com/file/d/1H9wsIQkrMP-NB8E2zw0RIzMfFaJlwz9O/preview" allowfullscreen allow="autoplay"></iframe>
+                </div>
+            </div>
+
+            <!-- Piano Video -->
+            <div class="video-card-uniform" data-talent-category="piano">
+                <div class="video-header-uniform">
+                    <span class="video-category">Piano Performance</span>
+                    <h3 class="video-title-uniform">Classical Piano</h3>
+                </div>
+                <div class="video-container-uniform">
+                    <iframe src="https://drive.google.com/file/d/1pQdT2pptPzzVUSeVp9KFT6tpvcNcfm6k/preview" allowfullscreen allow="autoplay"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer id="contact" class="footer">
+        <div class="container">
+            <h2 style="margin-bottom: 3rem;">Get In Touch</h2>
+            <div class="footer-content">
+                <a href="mailto:linhchi.nguyen@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div class="contact-info">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">linhchi.nguyen@gmail.com</div>
+                    </div>
+                </a>
+                
+                <a href="https://facebook.com/linhchi.nguyen" class="contact-item" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                    <div class="contact-info">
+                        <div class="contact-label">Facebook</div>
+                        <div class="contact-value">Nguyễn Linh Chi</div>
+                    </div>
+                </a>
+                
+                <a href="tel:+84123456789" class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="contact-info">
+                        <div class="contact-label">Phone</div>
+                        <div class="contact-value">+84 123 456 789</div>
+                    </div>
+                </a>
+            </div>
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--card-border);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    © 2025 Nguyễn Linh Chi. All rights reserved. | Designed with passion for science and innovation.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev" onclick="changeLightboxImage(-1)">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext" onclick="changeLightboxImage(1)">›</button>
+        
+        <div class="lightbox-content">
+            <div class="lightbox-grid">
+                <div id="lightboxCaption" class="lightbox-left"></div>
+                <div class="lightbox-right">
+                    <img class="lightbox-image" id="lightboxImage" src="" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const awardImages = {
+            thailand: ['ipitex_2.jpg', 'cao.jpg', 'can.jpg', 'lay.jpg', 'z7071320184544_1ed1dae6153af478b8a99497cc32863c.jpg', 'hoa.jpg', '20240206_105056_resized.jpg'],
+            wico: ['Screenshot 2025-09-20 205407.png', 'ipitex_2.jpg'],
+            innova: ['ipitex_2.jpg'],
+            stemco: ['stemco.jpg'],
+            fermat: ['fermat.jpg'],
+            cat: ['cat.jpg'],
+            vinuni: ['vinuni.jpg']
+        };
+
+        const leadershipImages = [];
+        document.querySelectorAll('.role-image[data-lightbox="leadership"]').forEach((img, index) => {
+            leadershipImages.push({
+                src: img.src,
+                caption: img.getAttribute('data-caption')
+            });
+        });
+
+        let currentImageIndex = { thailand: 0, wico: 0, innova: 0, stemco: 0, fermat: 0, cat: 0, vinuni: 0 };
+        let currentLightboxAward = '';
+        let currentLightboxIndex = 0;
+        let isLeadershipLightbox = false;
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 15;
+            const particleTypes = ['type1', 'type2', 'type3'];
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = `particle ${particleTypes[i % 3]}`;
+                
+                const size = Math.random() * 8 + 4;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / documentHeight) * 100;
+            document.getElementById('scrollProgress').style.width = scrollPercent + '%';
+        });
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Hiệu ứng hover hiển thị ảnh tất cả cards cùng hàng
+        document.querySelectorAll('.award-card[data-award]').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                // Tìm tất cả cards trong grid
+                const grid = this.parentElement;
+                const allCards = Array.from(grid.querySelectorAll('.award-card'));
+                const index = allCards.indexOf(this);
+                
+                // Tính toán số cards trên một hàng
+                const gridStyle = window.getComputedStyle(grid);
+                const gridColumns = gridStyle.getPropertyValue('grid-template-columns').split(' ').length;
+                
+                // Tính hàng hiện tại
+                const currentRow = Math.floor(index / gridColumns);
+                
+                // Hiển thị ảnh cho tất cả cards cùng hàng
+                allCards.forEach((otherCard, otherIndex) => {
+                    const otherRow = Math.floor(otherIndex / gridColumns);
+                    if (otherRow === currentRow) {
+                        otherCard.classList.add('show-image');
+                    }
+                });
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                // Xóa class show-image sau một chút delay
+                setTimeout(() => {
+                    const grid = this.parentElement;
+                    const allCards = grid.querySelectorAll('.award-card');
+                    allCards.forEach(c => {
+                        if (!c.matches(':hover')) {
+                            c.classList.remove('show-image');
+                        }
+                    });
+                }, 100);
+            });
+        });
+
+        function nextImage(award) {
+            const images = awardImages[award];
+            currentImageIndex[award] = (currentImageIndex[award] + 1) % images.length;
+            updateAwardImage(award);
+        }
+
+        function previousImage(award) {
+            const images = awardImages[award];
+            currentImageIndex[award] = (currentImageIndex[award] - 1 + images.length) % images.length;
+            updateAwardImage(award);
+        }
+
+        function updateAwardImage(award) {
+            const card = document.querySelector(`[data-award="${award}"]`);
+            const img = card.querySelector('.award-image');
+            
+            img.style.opacity = '0.7';
+            img.style.transform = 'scale(0.98)';
+            
+            setTimeout(() => {
+                img.src = awardImages[award][currentImageIndex[award]];
+                img.style.opacity = '1';
+                img.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Click vào ảnh để mở lightbox
+        document.querySelectorAll('.award-image').forEach(img => {
+            img.addEventListener('click', function(e) {
+                e.stopPropagation(); // Ngăn sự kiện lan ra card
+                const award = this.getAttribute('data-lightbox');
+                openLightbox(award, currentImageIndex[award], false);
+            });
+        });
+
+        // Click vào cả card để mở lightbox
+        document.querySelectorAll('.award-card[data-award]').forEach(card => {
+            card.style.cursor = 'pointer'; // Thêm con trỏ pointer
+            
+            card.addEventListener('click', function(e) {
+                // Không mở lightbox nếu click vào nút prev/next
+                if (e.target.classList.contains('image-btn') || 
+                    e.target.closest('.image-btn')) {
+                    return;
+                }
+                
+                const award = this.getAttribute('data-award');
+                openLightbox(award, currentImageIndex[award], false);
+            });
+        });
+
+        document.querySelectorAll('.role-image[data-lightbox="leadership"]').forEach((img, index) => {
+            img.addEventListener('click', function() {
+                openLightbox('leadership', index, true);
+            });
+        });
+
+        function openLightbox(award, index = 0, isLeadership = false) {
+            currentLightboxAward = award;
+            currentLightboxIndex = index;
+            isLeadershipLightbox = isLeadership;
+            
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImage');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const prevBtn = document.getElementById('lightboxPrev');
+            const nextBtn = document.getElementById('lightboxNext');
+            
+            lightbox.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Animation fade in
+            setTimeout(() => {
+                lightbox.style.opacity = '0';
+                lightbox.style.transition = 'opacity 0.3s ease';
+                lightbox.style.opacity = '1';
+            }, 10);
+            
+            setTimeout(() => {
+                if (isLeadership) {
+                    lightboxImg.src = leadershipImages[index].src;
+                    lightboxCaption.innerHTML = `<div class="lightbox-details"><h3>${leadershipImages[index].caption}</h3></div>`;
+                    
+                    if (leadershipImages.length > 1) {
+                        prevBtn.style.display = 'flex';
+                        nextBtn.style.display = 'flex';
+                    } else {
+                        prevBtn.style.display = 'none';
+                        nextBtn.style.display = 'none';
+                    }
+                } else {
+                    lightboxImg.src = awardImages[award][index];
+                    
+                    // Lấy mô tả chi tiết từ data attribute
+                    const awardCard = document.querySelector(`[data-award="${award}"]`);
+                    const description = awardCard ? awardCard.getAttribute('data-description') : '';
+                    
+                    lightboxCaption.innerHTML = description ? `<div class="lightbox-details">${description}</div>` : '';
+                    
+                    if (awardImages[award].length > 1) {
+                        prevBtn.style.display = 'flex';
+                        nextBtn.style.display = 'flex';
+                    } else {
+                        prevBtn.style.display = 'none';
+                        nextBtn.style.display = 'none';
+                    }
+                }
+                
+                // Scroll to top của lightbox content
+                const lightboxContent = document.querySelector('.lightbox-content');
+                if (lightboxContent) {
+                    lightboxContent.scrollTop = 0;
+                }
+            }, 50);
+        }
+
+        function changeLightboxImage(direction) {
+            const lightboxImg = document.getElementById('lightboxImage');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            
+            lightboxImg.style.opacity = '0.7';
+            lightboxImg.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                if (isLeadershipLightbox) {
+                    currentLightboxIndex = (currentLightboxIndex + direction + leadershipImages.length) % leadershipImages.length;
+                    lightboxImg.src = leadershipImages[currentLightboxIndex].src;
+                    lightboxCaption.textContent = leadershipImages[currentLightboxIndex].caption;
+                } else {
+                    const images = awardImages[currentLightboxAward];
+                    currentLightboxIndex = (currentLightboxIndex + direction + images.length) % images.length;
+                    lightboxImg.src = images[currentLightboxIndex];
+                }
+                lightboxImg.style.opacity = '1';
+                lightboxImg.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.style.display === 'block') {
+                switch(e.key) {
+                    case 'Escape':
+                        closeLightbox();
+                        break;
+                    case 'ArrowLeft':
+                        const leftImages = isLeadershipLightbox ? leadershipImages : awardImages[currentLightboxAward];
+                        if (leftImages.length > 1) {
+                            changeLightboxImage(-1);
+                        }
+                        break;
+                    case 'ArrowRight':
+                        const rightImages = isLeadershipLightbox ? leadershipImages : awardImages[currentLightboxAward];
+                        if (rightImages.length > 1) {
+                            changeLightboxImage(1);
+                        }
+                        break;
+                }
+            }
+        });
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        function createMolecularStructures() {
+            const molecules = document.querySelectorAll('.molecule');
+            molecules.forEach((molecule, index) => {
+                molecule.style.animationDelay = (index * 8) + 's';
+                
+                const atoms = molecule.querySelectorAll('.atom');
+                atoms.forEach((atom, atomIndex) => {
+                    atom.style.animationDelay = (atomIndex * 1.5) + 's';
+                    atom.style.animation = 'pulse 6s ease-in-out infinite alternate';
+                });
+            });
+        }
+
+        const pulseKeyframes = `
+            @keyframes pulse {
+                0% { 
+                    transform: scale(1); 
+                    opacity: 0.3;
+                }
+                100% { 
+                    transform: scale(1.1); 
+                    opacity: 0.6;
+                }
+            }
+        `;
+        
+        const style = document.createElement('style');
+        style.textContent = pulseKeyframes;
+        document.head.appendChild(style);
+
+        let ticking = false;
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.molecule');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = (index + 1) * 0.1;
+                const yPos = scrolled * speed;
+                const rotation = scrolled * 0.02;
+                element.style.transform = `translate3d(0, ${yPos}px, 0) rotate(${rotation}deg)`;
+            });
+            
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+
+        function createChemicalFormulas() {
+            const formulas = ['H₂O', 'CO₂', 'CH₄', 'NH₃', 'C₆H₁₂O₆', 'NaCl', 'CaCO₃'];
+            
+            const formula = formulas[Math.floor(Math.random() * formulas.length)];
+            const element = document.createElement('div');
+            element.textContent = formula;
+            element.style.cssText = `
+                position: fixed;
+                font-size: 1rem;
+                color: rgba(102, 126, 234, 0.25);
+                pointer-events: none;
+                z-index: -1;
+                animation: floatFormula 20s linear infinite;
+                left: ${Math.random() * 100}%;
+                top: 100%;
+                font-weight: 600;
+                font-family: 'Inter', system-ui, sans-serif;
+                opacity: 0.4;
+            `;
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => {
+                if (element.parentNode) {
+                    element.remove();
+                }
+            }, 20000);
+        }
+
+        const formulaKeyframes = `
+            @keyframes floatFormula {
+                0% { 
+                    transform: translateY(0) rotate(0deg) scale(0.8);
+                    opacity: 0;
+                }
+                10% {
+                    opacity: 0.4;
+                    transform: translateY(-10vh) rotate(45deg) scale(1);
+                }
+                90% {
+                    opacity: 0.2;
+                    transform: translateY(-90vh) rotate(315deg) scale(1.1);
+                }
+                100% { 
+                    transform: translateY(-100vh) rotate(360deg) scale(0.8);
+                    opacity: 0;
+                }
+            }
+        `;
+        
+        const formulaStyle = document.createElement('style');
+        formulaStyle.textContent = formulaKeyframes;
+        document.head.appendChild(formulaStyle);
+
+        function scheduleNextFormula() {
+            const delay = Math.random() * 30000 + 25000;
+            setTimeout(() => {
+                createChemicalFormulas();
+                scheduleNextFormula();
+            }, delay);
+        }
+
+        const navMenu = document.getElementById('navMenu');
+        let navHoverTimeout;
+
+        navMenu.addEventListener('mouseenter', () => {
+            clearTimeout(navHoverTimeout);
+            navMenu.style.transform = 'translateY(-2px) scale(1.02)';
+        });
+
+        navMenu.addEventListener('mouseleave', () => {
+            navHoverTimeout = setTimeout(() => {
+                navMenu.style.transform = 'translateY(0) scale(1)';
+            }, 300);
+        });
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            document.getElementById('particles').style.display = 'none';
+            document.querySelectorAll('.molecule').forEach(el => el.style.display = 'none');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            createMolecularStructures();
+            setTimeout(createChemicalFormulas, 8000);
+            scheduleNextFormula();
+            
+            console.log('🧪 Portfolio website fully loaded! Pink gradient design with enhanced functionality.');
+        });
+
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+
+        // Animation khi đóng lightbox
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.opacity = '0';
+            
+            setTimeout(() => {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+        // Leadership Filter & Modal System
+let currentModalImages = [];
+let currentModalIndex = 0;
+let allLeadershipCards = [];
+let leadershipData = [];
+
+// Initialize leadership system
+document.addEventListener('DOMContentLoaded', function() {
+    initializeLeadership();
+});
+
+function initializeLeadership() {
+    // Collect all leadership cards data
+    document.querySelectorAll('.leadership-card').forEach(card => {
+        const data = {
+            element: card,
+            category: card.getAttribute('data-category'),
+            images: JSON.parse(card.getAttribute('data-images')),
+            title: card.getAttribute('data-title'),
+            organization: card.getAttribute('data-organization'),
+            time: card.getAttribute('data-time'),
+            description: card.getAttribute('data-description')
+        };
+        leadershipData.push(data);
+        allLeadershipCards.push(card);
+    });
+
+    // Update filter counts
+    updateFilterCounts();
+    
+    // Setup filter buttons
+    setupFilters();
+    
+    // Setup card click handlers
+    setupCardHandlers();
+}
+
+function updateFilterCounts() {
+    const counts = {
+        all: leadershipData.length,
+        executive: leadershipData.filter(d => d.category === 'executive').length,
+        charity: leadershipData.filter(d => d.category === 'charity').length,
+        academic: leadershipData.filter(d => d.category === 'academic').length,
+        environmental: leadershipData.filter(d => d.category === 'environmental').length,
+        cultural: leadershipData.filter(d => d.category === 'cultural').length,
+        community: leadershipData.filter(d => d.category === 'community').length
+    };
+
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        const filter = tab.getAttribute('data-filter');
+        if (counts[filter] !== undefined) {
+            tab.setAttribute('data-count', counts[filter]);
+        }
+    });
+}
+
+function setupFilters() {
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+            // Update active state
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            // Filter cards
+            const filter = this.getAttribute('data-filter');
+            filterCards(filter);
+        });
+    });
+}
+
+function filterCards(filter) {
+    const cards = document.querySelectorAll('.leadership-card');
+    
+    cards.forEach((card, index) => {
+        const category = card.getAttribute('data-category');
+        const shouldShow = filter === 'all' || category === filter;
+        
+        if (shouldShow) {
+            card.style.display = 'block';
+            setTimeout(() => {
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0) scale(1)';
+            }, index * 50);
+        } else {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px) scale(0.95)';
+            setTimeout(() => {
+                card.style.display = 'none';
+            }, 300);
+        }
+    });
+}
+
+function setupCardHandlers() {
+    document.querySelectorAll('.leadership-card').forEach(card => {
+        card.addEventListener('click', function() {
+            openLeadershipModal(this);
+        });
+    });
+}
+
+function openLeadershipModal(card) {
+    const modal = document.getElementById('leadershipModal');
+    const images = JSON.parse(card.getAttribute('data-images'));
+    const title = card.getAttribute('data-title');
+    const organization = card.getAttribute('data-organization');
+    const time = card.getAttribute('data-time');
+    const description = card.getAttribute('data-description');
+    const category = card.getAttribute('data-category');
+
+    // Store current images
+    currentModalImages = images;
+    currentModalIndex = 0;
+
+    // Update modal content
+    updateModalContent(title, organization, time, description, category);
+    
+    // Update image
+    updateModalImage();
+
+    // Show modal
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    
+    // Add animation
+    setTimeout(() => {
+        modal.querySelector('.modal-content').style.opacity = '1';
+        modal.querySelector('.modal-content').style.transform = 'scale(1)';
+    }, 10);
+}
+
+function updateModalContent(title, organization, time, description, category) {
+    // Format category name
+    const categoryNames = {
+        'executive': 'Executive Leadership',
+        'charity': 'Charity & Social Impact',
+        'academic': 'Academic Clubs',
+        'environmental': 'Environmental Initiative',
+        'cultural': 'Cultural Activities',
+        'community': 'Community Service'
+    };
+
+    const modalBody = document.querySelector('.modal-body');
+    modalBody.innerHTML = `
+        <div class="modal-header">
+            <div class="modal-title-row">
+                <div class="modal-title-content">
+                    <span class="modal-category">${categoryNames[category] || category}</span>
+                    <h3 class="modal-title">${title}</h3>
+                    <p class="modal-organization">${organization}</p>
+                </div>
+            </div>
+            <p class="modal-time">
+                <i class="fas fa-calendar-alt"></i>
+                ${time}
+            </p>
+        </div>
+        <div class="modal-description">
+            <div class="modal-highlights">
+                <h4><i class="fas fa-star"></i> Key Contributions</h4>
+                <p>${description}</p>
+            </div>
+        </div>
+    `;
+}
+
+function updateModalImage() {
+    const modalImage = document.getElementById('modalImage');
+    const indicators = document.getElementById('imageIndicators');
+    
+    // Fade out
+    modalImage.style.opacity = '0';
+    modalImage.style.transform = 'scale(0.95)';
+    
+    setTimeout(() => {
+        modalImage.src = currentModalImages[currentModalIndex];
+        
+        // Fade in
+        modalImage.style.opacity = '1';
+        modalImage.style.transform = 'scale(1)';
+        
+        // Update indicators
+        indicators.innerHTML = '';
+        if (currentModalImages.length > 1) {
+            currentModalImages.forEach((_, index) => {
+                const indicator = document.createElement('span');
+                indicator.className = 'indicator' + (index === currentModalIndex ? ' active' : '');
+                indicator.addEventListener('click', () => {
+                    currentModalIndex = index;
+                    updateModalImage();
+                });
+                indicators.appendChild(indicator);
+            });
+        }
+    }, 200);
+}
+
+function changeModalImage(direction) {
+    if (currentModalImages.length <= 1) return;
+    
+    currentModalIndex = (currentModalIndex + direction + currentModalImages.length) % currentModalImages.length;
+    updateModalImage();
+}
+
+function closeLeadershipModal() {
+    const modal = document.getElementById('leadershipModal');
+    const modalContent = modal.querySelector('.modal-content');
+    
+    modalContent.style.opacity = '0';
+    modalContent.style.transform = 'scale(0.95)';
+    
+    setTimeout(() => {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }, 300);
+}
+
+// Close modal on background click
+document.getElementById('leadershipModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        closeLeadershipModal();
+    }
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('leadershipModal');
+    if (modal.style.display === 'block') {
+        switch(e.key) {
+            case 'Escape':
+                closeLeadershipModal();
+                break;
+            case 'ArrowLeft':
+                changeModalImage(-1);
+                break;
+            case 'ArrowRight':
+                changeModalImage(1);
+                break;
+        }
+    }
+});
+// Talent Filter System
+function setupTalentFilters() {
+    const filterButtons = document.querySelectorAll('[data-talent-filter]');
+    const videoCards = document.querySelectorAll('.video-card-uniform');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active from all buttons
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Add active to clicked button
+            this.classList.add('active');
+            
+            const filter = this.getAttribute('data-talent-filter');
+            
+            // Filter videos
+            videoCards.forEach((card, index) => {
+                const category = card.getAttribute('data-talent-category');
+                
+                if (filter === 'all' || category === filter) {
+                    card.classList.remove('hidden');
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0) scale(1)';
+                    }, index * 100);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px) scale(0.95)';
+                    setTimeout(() => {
+                        card.classList.add('hidden');
+                    }, 300);
+                }
+            });
+        });
+    });
+}
+
+// Initialize talent filters when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    setupTalentFilters();
+});
+    </script>
+</body>
+</html>
